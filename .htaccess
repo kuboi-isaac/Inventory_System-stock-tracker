@@ -1,0 +1,19 @@
+# Disable directory listing
+Options -Indexes
+
+# Basic security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Protect sensitive files
+<FilesMatch "^(\.env|database\.php|schema\.sql)$">
+    Require all denied
+</FilesMatch>
+
+# Deny access to config & includes directories directly
+RedirectMatch 403 ^/config/
+RedirectMatch 403 ^/includes/
+RedirectMatch 403 ^/database/
